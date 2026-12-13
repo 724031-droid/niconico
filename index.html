@@ -25,7 +25,7 @@ const $=id=>document.getElementById(id);let chart=null;let selectedTag=null;
 const fmt=n=>Number(n||0).toLocaleString('ja-JP');
 function setStatus(s,kind=''){ $('status').textContent=s;$('status').className='status '+kind; }
 function videoId(s){const m=s.match(/(?:watch\/|youtu\.be\/)?((?:sm|so|nm|nl|ss)\d+)/i);return m?m[1]:null;}
-const API_BASE = 'https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/api/search';
+const API_BASE = 'https://niconico-proxy.724031.workers.dev/api/search';
 async function request(params){
   if (API_BASE.includes('YOUR-WORKER-NAME')) {
     throw new Error('WorkerのURLがまだ設定されていません。README.txtの「Worker URLの設定」を確認してください。');
