@@ -20,6 +20,12 @@
 <div class="options"><label>単一タグ表示指標：</label><label><input type="checkbox" class="metriccheck" value="count" checked>投稿数</label><label><input type="checkbox" class="metriccheck" value="views" checked>再生数</label><label><input type="checkbox" class="metriccheck" value="comments" checked>コメント数</label><label><input type="checkbox" class="metriccheck" value="mylists" checked>マイリスト数</label><label><input type="checkbox" class="metriccheck" value="likes" checked>いいね数</label></div>
 <div id="status" class="status">タグを1つ以上入力してください。複数タグはカンマまたは改行で区切れます。</div><div id="tags" class="taglist"></div>
 </section>
+<section class="panel" id="videoPanel" hidden>
+<h2>動画情報</h2>
+<p class="muted" id="videoIntro"></p>
+<div class="tablewrap"><table><tbody id="videoDetails"></tbody></table></div>
+<div id="videoTags" class="taglist"></div>
+</section>
 <section class="panel" id="summary" hidden><h2>集計概要</h2><div class="metrics" id="metrics"></div><p class="muted" id="coverage"></p></section>
 <section class="panel" id="chartPanel" hidden><h2>期間別推移</h2><div class="chartbox"><canvas id="chart"></canvas></div></section>
 <section class="panel" id="tablePanel" hidden><h2>期間別データ</h2><div class="tablewrap"><table><thead><tr><th>期間</th><th>投稿数</th><th>再生数</th><th>コメント数</th><th>マイリスト数</th><th>いいね数</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
@@ -54,6 +60,30 @@ async function fetchVideo(id){
     fields:'contentId,title,startTime,viewCounter,commentCounter,mylistCounter,likeCounter,tags',
     _sort:'-startTime',_limit:'1',_offset:'0',_context:'niconico-period-stats'};
   const j=await request(p);return j.data?.[0]||null;
+}
+function renderVideo(v,id){
+  ['summary','chartPanel','tablePanel','comparePanel','rankingPanel'].forEach(x=>$(x).hidden=true);
+  $('videoPanel').hidden=false;
+  const posted=v.startTime?new Date(v.startTime):null;
+  const postedText=posted&&!Number.isNaN(posted.getTime())?
+    posted.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}):'取得できません';
+  const tags=Array.isArray(v.tags)?v.tags:
+    (typeof v.tags==='string'?v.tags.split(/[\\s,]+/):[]);
+  const rows=[
+    ['動画ID',id],['タイトル',v.title||'取得できません'],['投稿日',postedText],
+    ['再生数',fmt(v.viewCounter)],['コメント数',fmt(v.commentCounter)],
+    ['マイリスト数',fmt(v.mylistCounter)],['いいね数',fmt(v.likeCounter)],
+    ['タグ',tags.length?tags.join('、'):'登録タグなし']
+  ];
+  $('videoIntro').textContent='指定された動画1本の情報です。タグ検索による期間別集計とは別に表示しています。';
+  $('videoDetails').innerHTML=rows.map(([k,val])=>
+    `<tr><th style="text-align:left">${escapeHtml(k)}</th><td style="text-align:left;white-space:normal">${escapeHtml(val)}</td></tr>`
+  ).join('');
+  $('videoTags').innerHTML=tags.length?
+    '<span class="muted">タグから検索：</span>'+tags.map(t=>`<button class="tag" type="button">${escapeHtml(t)}</button>`).join(''):'';
+  $('videoTags').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    $('query').value=b.textContent;run();
+  }));
 }
 async function searchTag(tag){
   let all=[],offset=0,total=null;
@@ -145,7 +175,7 @@ async function run(){
   if(!raw){setStatus('タグ名または動画URLを入力してください。','warn');return;}
   if($('startMonth').value&&$('endMonth').value&&$('startMonth').value>$('endMonth').value){setStatus('開始年月は終了年月以前にしてください。','warn');return;}
   const btn=$('run');btn.disabled=true;$('csv').disabled=true;
-  ['summary','chartPanel','tablePanel','comparePanel','rankingPanel'].forEach(id=>$(id).hidden=true);
+  ['videoPanel','summary','chartPanel','tablePanel','comparePanel','rankingPanel'].forEach(id=>$(id).hidden=true);
   $('tags').innerHTML='';latestResults=[];
   try{
     let tags=[];
@@ -154,8 +184,13 @@ async function run(){
       setStatus(`動画 ${id} の情報を取得中…`);
       const v=await fetchVideo(id);
       if(!v)throw new Error('動画情報を取得できませんでした。URLまたは動画IDを確認してください。');
-      tags=(v.tags||'').split(/[\s,]+/).filter(Boolean).slice(0,10);
-      if(!tags.length)throw new Error('この動画からタグを取得できませんでした。');
+      renderVideo(v,id);
+      setStatus(`動画 ${id} の情報を取得しました。`,'');
+      return;
+    }else{
+      tags=[...new Set(raw.split(/[，,;\\n]+/).map(s=>s.trim()).filter(Boolean))];
+    }
+    if(!tags.length)throw new Error('この動画からタグを取得できませんでした。');
       $('tags').innerHTML='<span class="muted">動画から取得したタグ（クリックするとそのタグで検索）：</span>'+tags.map(t=>`<button class="tag" type="button">${escapeHtml(t)}</button>`).join('');
       $('tags').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('query').value=b.textContent;run();}));
       tags=[tags[0]];
