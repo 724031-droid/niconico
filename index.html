@@ -178,27 +178,29 @@ async function run(){
   ['videoPanel','summary','chartPanel','tablePanel','comparePanel','rankingPanel'].forEach(id=>$(id).hidden=true);
   $('tags').innerHTML='';latestResults=[];
   try{
-    let tags=[];
-    const id=videoId(raw);
-    if(id){
+    let tags = [];
+    const id = videoId(raw);
+    if (id) {
       setStatus(`動画 ${id} の情報を取得中…`);
-      const v=await fetchVideo(id);
-      if(!v)throw new Error('動画情報を取得できませんでした。URLまたは動画IDを確認してください。');
-      renderVideo(v,id);
-      setStatus(`動画 ${id} の情報を取得しました。`,'');
+      const v = await fetchVideo(id);
+      if (!v) {
+        throw new Error('動画情報を取得できませんでした。URLまたは動画IDを確認してください。');
+      }
+      renderVideo(v, id);
+      setStatus(`動画 ${id} の情報を取得しました。`, '');
       return;
-    }else{
-      tags=[...new Set(raw.split(/[，,;\\n]+/).map(s=>s.trim()).filter(Boolean))];
     }
-    if(!tags.length)throw new Error('この動画からタグを取得できませんでした。');
-      $('tags').innerHTML='<span class="muted">動画から取得したタグ（クリックするとそのタグで検索）：</span>'+tags.map(t=>`<button class="tag" type="button">${escapeHtml(t)}</button>`).join('');
-      $('tags').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('query').value=b.textContent;run();}));
-      tags=[tags[0]];
-    }else{
-      tags=[...new Set(raw.split(/[，,;\n]+/).map(s=>s.trim()).filter(Boolean))];
+    tags = [...new Set(
+      raw.split(/[，,;\n]+/)
+        .map(s => s.trim())
+        .filter(Boolean)
+    )];
+    if (!tags.length) {
+      throw new Error('タグを入力してください。');
     }
-    if(!tags.length)throw new Error('タグを入力してください。');
-    if(tags.length>8)throw new Error('一度に比較できるタグは最大8個です。');
+    if (tags.length > 8) {
+      throw new Error('一度に比較できるタグは最大8個です。');
+    }
     for(let i=0;i<tags.length;i++){
       setStatus(`検索中 ${i+1}/${tags.length}：タグ「${tags[i]}」`);
       const result=await searchTag(tags[i]);
