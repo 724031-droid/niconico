@@ -27,7 +27,7 @@ function setStatus(s,kind=''){ $('status').textContent=s;$('status').className='
 function videoId(s){const m=s.match(/(?:watch\/|youtu\.be\/)?((?:sm|so|nm|nl|ss)\d+)/i);return m?m[1]:null;}
 const API_BASE = 'https://niconico-proxy.724031.workers.dev/api/search';
 async function request(params){
-  if (API_BASE.includes('YOUR-WORKER-NAME')) {
+  if (API_BASE.includes('niconico-proxy')) {
     throw new Error('WorkerのURLがまだ設定されていません。README.txtの「Worker URLの設定」を確認してください。');
   }
   const u = new URL(API_BASE);
