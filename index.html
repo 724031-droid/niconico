@@ -5,30 +5,41 @@
 <title>ニコニコ動画・期間別統計</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#10131b;--panel:#191f2b;--line:#30394a;--muted:#aab4c5;--accent:#8b9cff;--text:#f3f5fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Noto Sans JP",sans-serif}main{max-width:1150px;margin:auto;padding:28px 18px 60px}h1{font-size:clamp(24px,4vw,36px);margin:0 0 6px}.sub,.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}.controls{display:grid;grid-template-columns:1fr auto auto;gap:10px}input,select,button{font:inherit;border-radius:9px;padding:11px 13px;border:1px solid var(--line);background:#111722;color:var(--text)}input{min-width:0}button{background:var(--accent);color:#10131b;font-weight:700;border:0;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.options{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px}.options label{display:flex;gap:7px;align-items:center}.options input{accent-color:var(--accent)}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.metric{background:#111722;border:1px solid var(--line);padding:13px;border-radius:10px}.metric b{display:block;font-size:22px;overflow-wrap:anywhere}.metric span{font-size:13px;color:var(--muted)}.chartbox{height:360px;position:relative}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}.status{margin-top:12px;color:var(--muted);min-height:25px}.warn{color:#ffd28b}.error{color:#ff9292}.taglist{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.tag{border:1px solid var(--line);border-radius:20px;padding:5px 10px;background:#111722;cursor:pointer}.tag:hover{border-color:var(--accent)}small{color:var(--muted)}@media(max-width:760px){.controls{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.metric:last-child{grid-column:span 2}.chartbox{height:290px}}
+:root{color-scheme:dark;--bg:#10131b;--panel:#191f2b;--line:#30394a;--muted:#aab4c5;--accent:#8b9cff;--text:#f3f5fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Noto Sans JP",sans-serif}main{max-width:1150px;margin:auto;padding:28px 18px 60px}h1{font-size:clamp(24px,4vw,36px);margin:0 0 6px}.sub,.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}.controls{display:grid;grid-template-columns:1fr auto auto;gap:10px}input,select,button{font:inherit;border-radius:9px;padding:11px 13px;border:1px solid var(--line);background:#111722;color:var(--text)}input{min-width:0}button{background:var(--accent);color:#10131b;font-weight:700;border:0;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.options{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px}.options label{display:flex;gap:7px;align-items:center}.options input{accent-color:var(--accent)}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.metric{background:#111722;border:1px solid var(--line);padding:13px;border-radius:10px}.metric b{display:block;font-size:22px;overflow-wrap:anywhere}.metric span{font-size:13px;color:var(--muted)}.chartbox{height:360px;position:relative}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600}.status{margin-top:12px;color:var(--muted);min-height:25px}.warn{color:#ffd28b}.error{color:#ff9292}.taglist{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.tag{border:1px solid var(--line);border-radius:20px;padding:5px 10px;background:#111722;cursor:pointer}.tag:hover{border-color:var(--accent)}small{color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:end}.toolbar>label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:13px}.toolbar input,.toolbar select{min-width:145px}.secondary{background:#2b3548;color:var(--text);border:1px solid var(--line)}.comparegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tablewrap{max-width:100%}@media(max-width:760px){.comparegrid{grid-template-columns:1fr}}@media(max-width:760px){.controls{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.metric:last-child{grid-column:span 2}.chartbox{height:290px}}
 </style></head>
 <body><main>
 <h1>ニコニコ動画・期間別統計</h1><div class="sub">タグまたは動画URLから、投稿時期別の動画数・累計カウンターを集計します。</div>
 <section class="panel">
-<div class="controls"><input id="query" placeholder="タグ名 または https://www.nicovideo.jp/watch/sm..." autocomplete="off"><select id="unit"><option value="month">月単位</option><option value="year">年単位</option></select><button id="run">集計する</button></div>
-<div class="options"><label><input type="checkbox" id="includeDeleted" disabled> </label><label>表示指標：</label><label><input type="checkbox" class="metriccheck" value="count" checked>投稿数</label><label><input type="checkbox" class="metriccheck" value="views" checked>再生数</label><label><input type="checkbox" class="metriccheck" value="comments" checked>コメント数</label><label><input type="checkbox" class="metriccheck" value="mylists" checked>マイリスト数</label><label><input type="checkbox" class="metriccheck" value="likes" checked>いいね数</label></div>
-<div id="status" class="status">タグ名、またはニコニコ動画の動画URLを入力してください。GitHub Pagesから公開して利用してください。</div><div id="tags" class="taglist"></div>
+<div class="controls"><input id="query" placeholder="タグ名を入力（複数の場合は , または改行で区切る）／動画URL" autocomplete="off"><select id="unit"><option value="month">月単位</option><option value="year">年単位</option></select><button id="run">集計する</button></div>
+<div class="toolbar">
+<label>開始年月<input type="month" id="startMonth"></label>
+<label>終了年月<input type="month" id="endMonth"></label>
+<label>比較・ランキング指標<select id="rankMetric"><option value="views">再生数</option><option value="count">投稿数</option><option value="comments">コメント数</option><option value="mylists">マイリスト数</option><option value="likes">いいね数</option></select></label>
+<button id="csv" class="secondary" disabled>CSVを出力</button>
+</div>
+<div class="options"><label>単一タグ表示指標：</label><label><input type="checkbox" class="metriccheck" value="count" checked>投稿数</label><label><input type="checkbox" class="metriccheck" value="views" checked>再生数</label><label><input type="checkbox" class="metriccheck" value="comments" checked>コメント数</label><label><input type="checkbox" class="metriccheck" value="mylists" checked>マイリスト数</label><label><input type="checkbox" class="metriccheck" value="likes" checked>いいね数</label></div>
+<div id="status" class="status">タグを1つ以上入力してください。複数タグはカンマまたは改行で区切れます。</div><div id="tags" class="taglist"></div>
 </section>
 <section class="panel" id="summary" hidden><h2>集計概要</h2><div class="metrics" id="metrics"></div><p class="muted" id="coverage"></p></section>
 <section class="panel" id="chartPanel" hidden><h2>期間別推移</h2><div class="chartbox"><canvas id="chart"></canvas></div></section>
 <section class="panel" id="tablePanel" hidden><h2>期間別データ</h2><div class="tablewrap"><table><thead><tr><th>期間</th><th>投稿数</th><th>再生数</th><th>コメント数</th><th>マイリスト数</th><th>いいね数</th></tr></thead><tbody id="tbody"></tbody></table></div></section>
-<section class="panel"><h3>データについて・制限</h3><ul class="muted"><li>ニコニコ動画の公開スナップショット検索APIを、同梱のCloudflare Workerを経由して利用します。検索インデックスの更新には時間差があります。</li><li>数値は各動画の<strong>現在の累計カウンター</strong>を投稿年月ごとに合算したものです。「その月に発生した再生数・コメント数」ではありません。</li><li>APIの検索上限（最大10万件）の範囲で集計します。該当動画が多いタグでは全件を取得できず、集計は一部になります。</li><li>APIの仕様変更やアクセス集中などで取得できない場合があります。</li><li>投稿数は検索時点で取得できた動画の件数です。削除・非公開動画などは含まれない場合があります。</li></ul></section>
+<section class="panel" id="comparePanel" hidden><h2>複数タグ比較</h2><p class="muted" id="compareNote"></p><div class="chartbox"><canvas id="compareChart"></canvas></div><h3>タグ別集計</h3><div class="tablewrap"><table><thead><tr><th>順位</th><th>タグ</th><th>投稿数</th><th>再生数</th><th>コメント数</th><th>マイリスト数</th><th>いいね数</th></tr></thead><tbody id="compareBody"></tbody></table></div></section>
+<section class="panel" id="rankingPanel" hidden><h2>ランキング</h2><p class="muted" id="rankingNote"></p><div class="tablewrap"><table><thead><tr><th>順位</th><th>タグ</th><th>指標</th><th>数値</th></tr></thead><tbody id="rankingBody"></tbody></table></div></section>
+<section class="panel"><h3>データについて・制限</h3><ul class="muted"><li>ニコニコ動画の公開スナップショット検索APIを、同梱のCloudflare Workerを経由して利用します。検索インデックスの更新には時間差があります。</li><li>数値は各動画の<strong>現在の累計カウンター</strong>を投稿年月ごとに合算したものです。「その月に発生した再生数・コメント数」ではありません。</li><li>APIの検索上限（最大10万件）の範囲で集計します。複数タグは最大8件まで比較できます。該当動画が多いタグでは全件を取得できず、集計は一部になります。</li><li>APIの仕様変更やアクセス集中などで取得できない場合があります。</li><li>区間指定は動画の投稿年月で絞り込みます。年単位表示では開始・終了年月の年を使って絞り込みます。</li><li>投稿数は検索時点で取得できた動画の件数です。削除・非公開動画などは含まれない場合があります。</li></ul></section>
 </main>
 <script>
 /* GitHub Pages + Cloudflare Workers版：API通信はWorker経由 */
-const $=id=>document.getElementById(id);let chart=null;let selectedTag=null;
+const $=id=>document.getElementById(id);
+let chart=null, compareChart=null, latestResults=[];
 const fmt=n=>Number(n||0).toLocaleString('ja-JP');
+const metricNames={count:'投稿数',views:'再生数',comments:'コメント数',mylists:'マイリスト数',likes:'いいね数'};
+const metricKeys=['count','views','comments','mylists','likes'];
 function setStatus(s,kind=''){ $('status').textContent=s;$('status').className='status '+kind; }
 function videoId(s){const m=s.match(/(?:watch\/|youtu\.be\/)?((?:sm|so|nm|nl|ss)\d+)/i);return m?m[1]:null;}
 const API_BASE = 'https://niconico-proxy.724031.workers.dev/api/search';
 async function request(params){
   if (API_BASE.includes('YOUR-WORKER-NAME')) {
-    throw new Error('WorkerのURLがまだ設定されていません。README.txtの「Worker URLの設定」を確認してください。');
+    throw new Error('WorkerのURLがまだ設定されていません。API_BASEを確認してください。');
   }
   const u = new URL(API_BASE);
   for (const [k,v] of Object.entries(params)) u.searchParams.set(k, v);
@@ -37,15 +48,157 @@ async function request(params){
   if (!r.ok) throw new Error(j.error || `中継サーバー/APIエラー: HTTP ${r.status}`);
   return j;
 }
-async function fetchVideo(id){const p={q:id,targets:'contentId',fields:'contentId,title,startTime,viewCounter,commentCounter,mylistCounter,likeCounter,tags',_sort:'-startTime',_limit:'1',_offset:'0',_context:'niconico-period-stats'};const j=await request(p);return j.data?.[0]||null;}
-async function searchTag(tag){let all=[],offset=0,total=null;while(offset<100000){setStatus(`動画データを取得中… ${fmt(offset)}件取得`);const p={q:tag,targets:'tagsExact',fields:'contentId,title,startTime,viewCounter,commentCounter,mylistCounter,likeCounter',_sort:'-startTime',_limit:'100',_offset:String(offset),_context:'niconico-period-stats'};const j=await request(p);if(!Array.isArray(j.data))throw new Error('APIの応答形式を認識できませんでした。');if(total===null)total=j.meta?.totalCount??null;all.push(...j.data);if(j.data.length<100)break;offset+=j.data.length;if(total!==null&&all.length>=total)break;}return {all,total};}
-function periodKey(date,unit){const d=new Date(date);if(!Number.isFinite(d.getTime()))return null;const y=d.getFullYear();return unit==='year'?String(y):`${y}-${String(d.getMonth()+1).padStart(2,'0')}`;}
-function aggregate(videos,unit){const map=new Map();for(const v of videos){const key=periodKey(v.startTime,unit);if(!key)continue;if(!map.has(key))map.set(key,{period:key,count:0,views:0,comments:0,mylists:0,likes:0});const x=map.get(key);x.count++;x.views+=Number(v.viewCounter||0);x.comments+=Number(v.commentCounter||0);x.mylists+=Number(v.mylistCounter||0);x.likes+=Number(v.likeCounter||0);}return [...map.values()].sort((a,b)=>a.period.localeCompare(b.period));}
-function render(rows,total,loaded,tag){const keys=['count','views','comments','mylists','likes'];const labels=['投稿数','再生数','コメント数','マイリスト数','いいね数'];const sums=Object.fromEntries(keys.map(k=>[k,rows.reduce((s,r)=>s+r[k],0)]));$('metrics').innerHTML=keys.map((k,i)=>`<div class="metric"><span>${labels[i]}（対象期間合計）</span><b>${fmt(sums[k])}</b></div>`).join('');$('coverage').textContent=`タグ「${tag}」／取得動画 ${fmt(loaded)}件${total!==null?`・API上の検索総数 ${fmt(total)}件`:''}。各動画の現時点の累計値を投稿期間別に合算。`;
-$('summary').hidden=false;$('chartPanel').hidden=false;$('tablePanel').hidden=false;
-const checks=[...document.querySelectorAll('.metriccheck:checked')].map(x=>x.value);const names={count:'投稿数',views:'再生数',comments:'コメント数',mylists:'マイリスト数',likes:'いいね数'};if(chart)chart.destroy();chart=new Chart($('chart'),{type:'bar',data:{labels:rows.map(r=>r.period),datasets:checks.map(k=>({label:names[k],data:rows.map(r=>r[k]),borderWidth:1}))},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{x:{ticks:{color:'#aab4c5'},grid:{color:'#30394a'}},y:{ticks:{color:'#aab4c5',callback:v=>Number(v).toLocaleString('ja-JP')},grid:{color:'#30394a'}}},plugins:{legend:{labels:{color:'#f3f5fa'}}}}});
-$('tbody').innerHTML=rows.map(r=>`<tr><td>${r.period}</td><td>${fmt(r.count)}</td><td>${fmt(r.views)}</td><td>${fmt(r.comments)}</td><td>${fmt(r.mylists)}</td><td>${fmt(r.likes)}</td></tr>`).join('');}
-async function run(){const raw=$('query').value.trim();if(!raw){setStatus('タグ名または動画URLを入力してください。','warn');return;}const btn=$('run');btn.disabled=true;$('tags').innerHTML='';$('summary').hidden=$('chartPanel').hidden=$('tablePanel').hidden=true;try{let tag=raw;const id=videoId(raw);if(id){setStatus(`動画 ${id} の情報を取得中…`);const v=await fetchVideo(id);if(!v)throw new Error('動画情報を取得できませんでした。URLまたは動画IDを確認してください。');const tags=(v.tags||'').split(/[\s,]+/).filter(Boolean);if(!tags.length)throw new Error('この動画からタグを取得できませんでした。');$('tags').innerHTML='<span class="muted">動画のタグを選択：</span>'+tags.map(t=>`<button class="tag" type="button">${escapeHtml(t)}</button>`).join('');$('tags').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('query').value=b.textContent;run();}));tag=tags[0];setStatus(`動画「${v.title||id}」からタグを取得しました。最初のタグ「${tag}」で集計します。別のタグを選ぶこともできます。`);}const result=await searchTag(tag);if(!result.all.length)throw new Error('該当する動画が見つかりませんでした。');const rows=aggregate(result.all,$('unit').value);render(rows,result.total,result.all.length,tag);const truncated=result.all.length>=100000||(result.total!==null&&result.total>result.all.length);setStatus(`集計完了：${fmt(result.all.length)}件の動画を集計しました。${truncated?' API上限により一部のみの可能性があります。':''}`,truncated?'warn':'');}catch(e){setStatus(e.message+'\nGitHub PagesのURLから開いてください。','error');}finally{btn.disabled=false;}}
+async function fetchVideo(id){
+  const p={q:id,targets:'contentId',fields:'contentId,title,startTime,viewCounter,commentCounter,mylistCounter,likeCounter,tags',_sort:'-startTime',_limit:'1',_offset:'0',_context:'niconico-period-stats'};
+  const j=await request(p);return j.data?.[0]||null;
+}
+async function searchTag(tag){
+  let all=[],offset=0,total=null;
+  while(offset<100000){
+    setStatus(`タグ「${tag}」の動画を取得中… ${fmt(offset)}件取得`);
+    const p={q:tag,targets:'tagsExact',fields:'contentId,title,startTime,viewCounter,commentCounter,mylistCounter,likeCounter',_sort:'-startTime',_limit:'100',_offset:String(offset),_context:'niconico-period-stats'};
+    const j=await request(p);
+    if(!Array.isArray(j.data))throw new Error('APIの応答形式を認識できませんでした。');
+    if(total===null)total=j.meta?.totalCount??null;
+    all.push(...j.data);
+    if(j.data.length<100)break;
+    offset+=j.data.length;
+    if(total!==null&&all.length>=total)break;
+  }
+  return {all,total};
+}
+function periodKey(date,unit){
+  const d=new Date(date);if(!Number.isFinite(d.getTime()))return null;
+  const y=d.getFullYear();return unit==='year'?String(y):`${y}-${String(d.getMonth()+1).padStart(2,'0')}`;
+}
+function aggregate(videos,unit){
+  const map=new Map();
+  for(const v of videos){
+    const key=periodKey(v.startTime,unit);if(!key)continue;
+    if(!map.has(key))map.set(key,{period:key,count:0,views:0,comments:0,mylists:0,likes:0});
+    const x=map.get(key);x.count++;x.views+=Number(v.viewCounter||0);x.comments+=Number(v.commentCounter||0);x.mylists+=Number(v.mylistCounter||0);x.likes+=Number(v.likeCounter||0);
+  }
+  return [...map.values()].sort((a,b)=>a.period.localeCompare(b.period));
+}
+function inRange(period,unit){
+  const start=$('startMonth').value, end=$('endMonth').value;
+  if(unit==='year'){
+    const y=Number(period), sy=start?Number(start.slice(0,4)):null, ey=end?Number(end.slice(0,4)):null;
+    return (sy===null||y>=sy)&&(ey===null||y<=ey);
+  }
+  return (!start||period>=start)&&(!end||period<=end);
+}
+function totals(rows){
+  return Object.fromEntries(metricKeys.map(k=>[k,rows.reduce((s,r)=>s+Number(r[k]||0),0)]));
+}
+function selectedRows(result){
+  const unit=$('unit').value;
+  return aggregate(result.videos,unit).filter(r=>inRange(r.period,unit));
+}
+function renderSingle(result, rows){
+  const sums=totals(rows);
+  $('metrics').innerHTML=metricKeys.map(k=>`<div class="metric"><span>${metricNames[k]}（指定区間合計）</span><b>${fmt(sums[k])}</b></div>`).join('');
+  $('coverage').textContent=`タグ「${result.tag}」／取得動画 ${fmt(result.videos.length)}件${result.total!==null?`・API上の検索総数 ${fmt(result.total)}件`:''}。各動画の現時点の累計値を投稿期間別に合算。`;
+  $('summary').hidden=false;$('chartPanel').hidden=false;$('tablePanel').hidden=false;
+  const checks=[...document.querySelectorAll('.metriccheck:checked')].map(x=>x.value);
+  if(chart)chart.destroy();
+  chart=new Chart($('chart'),{type:'bar',data:{labels:rows.map(r=>r.period),datasets:checks.map(k=>({label:metricNames[k],data:rows.map(r=>r[k]),borderWidth:1}))},options:chartOptions()});
+  $('tbody').innerHTML=rows.map(r=>`<tr><td>${r.period}</td>${metricKeys.map(k=>`<td>${fmt(r[k])}</td>`).join('')}</tr>`).join('');
+}
+function chartOptions(){
+  return {responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    scales:{x:{ticks:{color:'#aab4c5'},grid:{color:'#30394a'}},y:{ticks:{color:'#aab4c5',callback:v=>Number(v).toLocaleString('ja-JP')},grid:{color:'#30394a'}}},
+    plugins:{legend:{labels:{color:'#f3f5fa'}}}};
+}
+function renderCompare(results){
+  const metric=$('rankMetric').value;
+  const summary=results.map(r=>({tag:r.tag,...totals(selectedRows(r))}));
+  const ranked=[...summary].sort((a,b)=>b[metric]-a[metric]);
+  $('comparePanel').hidden=false;
+  $('compareNote').textContent=`比較指標：${metricNames[metric]}。指定した期間内の投稿動画について、現在の累計カウンターを合算しています。`;
+  if(compareChart)compareChart.destroy();
+  const periods=[...new Set(results.flatMap(r=>selectedRows(r).map(x=>x.period)))].sort();
+  compareChart=new Chart($('compareChart'),{type:'bar',data:{labels:periods,datasets:results.map(r=>({label:r.tag,data:periods.map(p=>{const row=selectedRows(r).find(x=>x.period===p);return row?row[metric]:0;}),borderWidth:1}))},options:chartOptions()});
+  $('compareBody').innerHTML=ranked.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(r.tag)}</td>${metricKeys.map(k=>`<td>${fmt(r[k])}</td>`).join('')}</tr>`).join('');
+  $('rankingPanel').hidden=false;
+  $('rankingNote').textContent=`指定区間におけるタグ別${metricNames[metric]}ランキング（降順）。`;
+  $('rankingBody').innerHTML=ranked.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(r.tag)}</td><td>${metricNames[metric]}</td><td>${fmt(r[metric])}</td></tr>`).join('');
+}
+function renderAll(){
+  if(!latestResults.length)return;
+  const unit=$('unit').value;
+  const filtered=latestResults.map(r=>({...r,rows:selectedRows(r)}));
+  if(filtered.length===1){
+    $('comparePanel').hidden=true;$('rankingPanel').hidden=true;
+    renderSingle(filtered[0],filtered[0].rows);
+  }else{
+    $('summary').hidden=true;$('chartPanel').hidden=true;$('tablePanel').hidden=true;
+    renderCompare(filtered);
+  }
+  $('csv').disabled=false;
+}
+async function run(){
+  const raw=$('query').value.trim();
+  if(!raw){setStatus('タグ名または動画URLを入力してください。','warn');return;}
+  if($('startMonth').value&&$('endMonth').value&&$('startMonth').value>$('endMonth').value){setStatus('開始年月は終了年月以前にしてください。','warn');return;}
+  const btn=$('run');btn.disabled=true;$('csv').disabled=true;
+  ['summary','chartPanel','tablePanel','comparePanel','rankingPanel'].forEach(id=>$(id).hidden=true);
+  $('tags').innerHTML='';latestResults=[];
+  try{
+    let tags=[];
+    const id=videoId(raw);
+    if(id){
+      setStatus(`動画 ${id} の情報を取得中…`);
+      const v=await fetchVideo(id);
+      if(!v)throw new Error('動画情報を取得できませんでした。URLまたは動画IDを確認してください。');
+      tags=(v.tags||'').split(/[\s,]+/).filter(Boolean).slice(0,10);
+      if(!tags.length)throw new Error('この動画からタグを取得できませんでした。');
+      $('tags').innerHTML='<span class="muted">動画から取得したタグ（クリックするとそのタグで検索）：</span>'+tags.map(t=>`<button class="tag" type="button">${escapeHtml(t)}</button>`).join('');
+      $('tags').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('query').value=b.textContent;run();}));
+      tags=[tags[0]];
+    }else{
+      tags=[...new Set(raw.split(/[，,;\n]+/).map(s=>s.trim()).filter(Boolean))];
+    }
+    if(!tags.length)throw new Error('タグを入力してください。');
+    if(tags.length>8)throw new Error('一度に比較できるタグは最大8個です。');
+    for(let i=0;i<tags.length;i++){
+      setStatus(`検索中 ${i+1}/${tags.length}：タグ「${tags[i]}」`);
+      const result=await searchTag(tags[i]);
+      latestResults.push({tag:tags[i],videos:result.all,total:result.total});
+    }
+    if(latestResults.every(r=>!r.videos.length))throw new Error('該当する動画が見つかりませんでした。');
+    renderAll();
+    const loaded=latestResults.reduce((s,r)=>s+r.videos.length,0);
+    const truncated=latestResults.some(r=>r.videos.length>=100000||(r.total!==null&&r.total>r.videos.length));
+    setStatus(`集計完了：${tags.length}タグ・合計${fmt(loaded)}件を取得しました。${truncated?' API上限により一部のみの可能性があります。':''}`,truncated?'warn':'');
+  }catch(e){setStatus(e.message,'error');}
+  finally{btn.disabled=false;}
+}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('run').addEventListener('click',run);$('query').addEventListener('keydown',e=>{if(e.key==='Enter')run();});$('unit').addEventListener('change',()=>{if(!$('tablePanel').hidden)run();});document.querySelectorAll('.metriccheck').forEach(x=>x.addEventListener('change',()=>{if(!$('chartPanel').hidden)run();}));
+function exportCSV(){
+  if(!latestResults.length)return;
+  const unit=$('unit').value, metric=$('rankMetric').value;
+  const lines=[['タグ','期間','投稿数','再生数','コメント数','マイリスト数','いいね数','指定ランキング指標','タグ内順位']];
+  const summary=latestResults.map(r=>({tag:r.tag,rows:selectedRows(r)}));
+  const ranking=[...summary].map(r=>({tag:r.tag,...totals(r.rows)})).sort((a,b)=>b[metric]-a[metric]);
+  const rankMap=new Map(ranking.map((r,i)=>[r.tag,i+1]));
+  for(const r of summary){
+    for(const row of r.rows){
+      lines.push([r.tag,row.period,row.count,row.views,row.comments,row.mylists,row.likes,metricNames[metric],rankMap.get(r.tag)]);
+    }
+  }
+  const csv='\uFEFF'+lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=`niconico_stats_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+$('run').addEventListener('click',run);
+$('query').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
+$('unit').addEventListener('change',()=>{if(latestResults.length)renderAll();});
+$('rankMetric').addEventListener('change',()=>{if(latestResults.length)renderAll();});
+$('startMonth').addEventListener('change',()=>{if(latestResults.length)renderAll();});
+$('endMonth').addEventListener('change',()=>{if(latestResults.length)renderAll();});
+document.querySelectorAll('.metriccheck').forEach(x=>x.addEventListener('change',()=>{if(latestResults.length&&latestResults.length===1)renderAll();}));
+$('csv').addEventListener('click',exportCSV);
 </script></body></html>
