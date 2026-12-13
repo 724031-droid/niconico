@@ -49,7 +49,10 @@ async function request(params){
   return j;
 }
 async function fetchVideo(id){
-  const p={q:id,targets:'contentId',fields:'contentId,title,startTime,viewCounter,commentCounter,mylistCounter,likeCounter,tags',_sort:'-startTime',_limit:'1',_offset:'0',_context:'niconico-period-stats'};
+  // contentId is a filter field, not a searchable target.
+  const p={q:'',targets:'title', 'filters[contentId][0]':id,
+    fields:'contentId,title,startTime,viewCounter,commentCounter,mylistCounter,likeCounter,tags',
+    _sort:'-startTime',_limit:'1',_offset:'0',_context:'niconico-period-stats'};
   const j=await request(p);return j.data?.[0]||null;
 }
 async function searchTag(tag){
